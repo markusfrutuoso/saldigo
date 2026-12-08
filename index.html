@@ -19,7 +19,7 @@
       >Pular para o conteúdo</a
     >
 
-    <!-- menu lateral: só no desktop (a partir de lg) -->
+    <!-- menu lateral -->
     <aside
       class="hidden bg-navy-900 px-4 py-6 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col"
     >
@@ -85,7 +85,7 @@
     </aside>
 
     <div class="lg:pl-64">
-      <!-- topo: saudação no celular, trilha de navegação no desktop -->
+      <!-- topo -->
       <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <a href="#" class="flex min-w-0 items-center gap-3 lg:hidden" aria-label="Meu perfil: Camila Rocha">
@@ -118,7 +118,7 @@
       </header>
 
       <main id="conteudo" class="mx-auto max-w-7xl px-4 pt-5 pb-32 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8 lg:pb-12">
-        <!-- título da página e ações -->
+        <!-- título da página -->
         <section class="flex items-end justify-between gap-4" aria-labelledby="titulo-pagina">
           <div class="min-w-0">
             <p class="eyebrow hidden lg:block">Outubro de 2026</p>
@@ -201,7 +201,7 @@
               <p class="text-xs text-muted sm:text-sm">01 a 08 de outubro</p>
             </div>
 
-            <!-- no celular: lista compacta; a partir de sm: três blocos -->
+            <!-- itens do resumo -->
             <dl class="mt-3 divide-y divide-line sm:mt-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:divide-y-0">
               <div class="grid grid-cols-[1fr_auto] items-center gap-x-3 py-3 first:pt-0 sm:block sm:rounded-control sm:bg-page sm:p-4 sm:first:pt-4">
                 <dt class="flex items-center gap-2 text-sm font-medium text-ink sm:font-normal sm:text-muted">
@@ -532,7 +532,7 @@
       </main>
     </div>
 
-    <!-- barra inferior: o menu lateral do desktop, só com ícones (celular e tablet) -->
+    <!-- barra inferior -->
     <nav
       class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       aria-label="Menu principal"
@@ -563,7 +563,7 @@
           </a>
         </li>
         <li>
-          <!-- "mais": abre com o elemento nativo details, sem javascript -->
+          <!-- menu mais -->
           <details class="group relative">
             <summary class="tab-link list-none group-open:bg-brand-50 group-open:text-brand-700 [&::-webkit-details-marker]:hidden">
               <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>

@@ -141,7 +141,7 @@
     @apply bg-navy-800 text-white;
   }
 
-  /* barra inferior do celular: só ícones, com o nome para leitores de tela */
+  /* barra inferior (celular) */
   .tab-link {
     @apply mx-auto flex size-12 cursor-pointer items-center justify-center rounded-2xl text-muted transition-colors hover:bg-page hover:text-ink;
   }
@@ -154,12 +154,12 @@
     @apply mx-auto -mt-7 flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-card ring-4 ring-page transition-colors hover:bg-brand-700;
   }
 
-  /* menu "mais" da barra inferior (details/summary, sem javascript) */
+  /* menu mais */
   .sheet-link {
     @apply flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-page;
   }
 
-  /* ícone da categoria nas movimentações */
+  /* ícone da categoria */
   .category-icon {
     @apply flex size-9 shrink-0 items-center justify-center rounded-full sm:size-10;
   }

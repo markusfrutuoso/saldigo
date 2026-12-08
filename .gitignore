@@ -1,10 +1,9 @@
-# Dependências: recriadas com "npm install"
+# dependências
 node_modules/
 
-# Sistema e editor
+# sistema e editor
 .DS_Store
 Thumbs.db
 *.log
 
-# A pasta dist/ NÃO é ignorada: o CSS gerado precisa estar no repositório
-# para a tela abrir direto pelo index.html.
+# dist/ fica no repositório
