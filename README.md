@@ -21,16 +21,19 @@ A tela mostra, em um só lugar:
 ## Como abrir
 
 1. Baixe o repositório (**Code > Download ZIP**) ou clone com `git clone`.
-2. Abra o arquivo **`index.html`** no navegador (dois cliques).
+2. Abra o arquivo **`dist/index.html`** no navegador (dois cliques).
 
 Não é preciso instalar nada, rodar build nem usar servidor: o CSS final já está gerado em `dist/css/styles.css`,
 as fontes e as imagens estão na pasta `dist/` e todos os caminhos são relativos. A tela funciona sem internet.
+
+A pasta `dist/` segue a estrutura do capítulo de Tailwind CSS: ela guarda a versão final do projeto (HTML, CSS, imagens e fontes),
+e a pasta `src/` guarda o arquivo de entrada do Tailwind.
 
 ## Regras da atividade atendidas
 
 | Regra | Como foi atendida |
 |---|---|
-| Uma única tela ligada à Fintech | Só o `index.html`, com o Resumo financeiro do Saldigo; os links do menu apontam para `#` |
+| Uma única tela ligada à Fintech | Só o `dist/index.html`, com o Resumo financeiro do Saldigo; os links do menu apontam para `#` |
 | Celular | Barra inferior só com ícones e menu "Mais" com `<details>` (HTML nativo, não é JavaScript) |
 | HTML e CSS separados | Estilos em `src/input.css` (fonte) e `dist/css/styles.css` (gerado); o HTML não tem `<style>` nem `style=""` |
 | Sem JavaScript | Nenhum `<script>`; os gráficos são feitos só com CSS (`conic-gradient` e barras com classes do Tailwind) |
@@ -42,10 +45,10 @@ as fontes e as imagens estão na pasta `dist/` e todos os caminhos são relativo
 
 ```
 saldigo-web/
-├── index.html            # a tela (HTML semântico)
 ├── src/
 │   └── input.css         # entrada do Tailwind: @import, @theme (identidade visual) e componentes
-├── dist/
+├── dist/                 # versão final do projeto
+│   ├── index.html        # a tela (HTML semântico)
 │   ├── css/styles.css    # CSS gerado pelo Tailwind e linkado no HTML
 │   ├── fonts/            # Inter e Manrope (woff2, licença SIL OFL)
 │   └── img/              # ícone do Saldigo e favicon
@@ -64,7 +67,7 @@ Os valores vêm das variáveis do protótipo no Figma (Fase 2) e estão em `src/
 | `brand-600` | `#007F87` | Cor principal: botões, links e destaques (tons de `brand-50` a `brand-900`) |
 | `navy-900` | `#102A43` | Menu lateral e cartão de saldo |
 | `ink` | `#17324D` | Títulos e texto principal |
-| `muted` | `#62748A` | Texto secundário e rótulos |
+| `muted` | `#5E6F84` | Texto secundário e rótulos (o `#62748A` do Figma, um tom mais escuro para chegar ao contraste 4,5:1) |
 | `page` | `#F4F7FA` | Fundo da página |
 | `line` | `#E1E8EF` | Bordas, divisórias e trilha das barras |
 | `positive` | `#287B55` | Entradas (sempre com sinal `+`) |
@@ -75,7 +78,7 @@ Os valores vêm das variáveis do protótipo no Figma (Fase 2) e estão em `src/
 - **Fontes:** Manrope nos títulos e valores (`font-display`) e Inter no texto (`font-sans`), com fontes do sistema como reserva.
 - **Superfícies:** todo cartão usa a classe `.card`: raio de 14 px (`rounded-card`), borda `line` e a sombra `shadow-card`.
 - **Controles:** raio de 8 px (`rounded-control`) em botões, itens de menu e blocos internos; etiquetas e avatares são totalmente arredondados.
-- **Componentes** (`@layer components`): `.card`, `.btn-primary`, `.btn-secondary`, `.section-link`, `.nav-link`, `.tab-link`, `.tab-action`, `.sheet-link`, `.category-icon`, `.badge`, `.table-head`, `.table-data`, `.progress-track`, `.progress-bar` e `.donut`.
+- **Componentes** (`@layer components`), só para padrões que se repetem; o resto usa as classes utilitárias direto no HTML: `.card`, `.btn-primary`, `.btn-secondary`, `.section-link`, `.nav-link`, `.tab-link`, `.sheet-link`, `.quick-action`, `.category-icon`, `.badge`, `.table-head`, `.table-data`, `.progress-track`, `.progress-bar` e `.donut`.
 - **Valores:** entradas em verde com `+`, saídas em azul-escuro com `−`; situação sempre com texto, nunca só com cor.
 
 ## Responsividade
@@ -93,10 +96,11 @@ Testado sem rolagem horizontal de 320 a 1440 px.
 
 - `lang="pt-BR"`, `<title>` descritivo e um único `h1`, com `h2` em cada seção.
 - Elementos semânticos: `header`, `nav`, `main`, `section`, `aside` e `footer`.
-- Tabela com `caption`, `th scope="col"` e `th scope="row"`.
-- Ícones decorativos com `aria-hidden="true"`; links só com ícone têm `aria-label`.
+- Tabela com `caption`, `th scope="col"` e `th scope="row"`; no celular o cabeçalho some da tela, mas continua para leitores de tela.
+- Ícones decorativos com `aria-hidden="true"`; links só com ícone têm o nome em texto oculto (`sr-only`) ou `aria-label`.
 - Gráficos com descrição em texto (`aria-label` ou texto oculto para leitores de tela).
 - Foco visível em todos os links e botões, e um link "Pular para o conteúdo".
+- Contraste de texto de pelo menos 4,5:1 (WCAG AA) e HTML sem erros no html-validate.
 
 ## Como recriar o CSS
 
