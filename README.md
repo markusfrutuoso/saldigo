@@ -14,7 +14,7 @@ A tela mostra, em um só lugar:
 
 > Todos os dados são fictícios, criados só para esta atividade.
 
-| Desktop (1280 px) | Celular (375 px) |
+| Desktop (1280 px) | Celular (390 px) |
 |---|---|
 | ![Tela no desktop](docs/preview-desktop.png) | ![Tela no celular](docs/preview-mobile.png) |
 
@@ -31,10 +31,11 @@ as fontes e as imagens estão na pasta `dist/` e todos os caminhos são relativo
 | Regra | Como foi atendida |
 |---|---|
 | Uma única tela ligada à Fintech | Só o `index.html`, com o Resumo financeiro do Saldigo; os links do menu apontam para `#` |
+| Celular | Barra inferior só com ícones e menu "Mais" com `<details>` (HTML nativo, não é JavaScript) |
 | HTML e CSS separados | Estilos em `src/input.css` (fonte) e `dist/css/styles.css` (gerado); o HTML não tem `<style>` nem `style=""` |
 | Sem JavaScript | Nenhum `<script>`; os gráficos são feitos só com CSS (`conic-gradient` e barras com classes do Tailwind) |
 | Tailwind CSS | Tailwind CSS v4 pelo CLI (`@tailwindcss/cli`), com `@theme`, `@layer` e `@apply` |
-| Responsividade | Mobile first, com os prefixos `sm:`, `md:` e `lg:`; testada em 375, 768, 1280 e 1440 px, sem rolagem horizontal |
+| Responsividade | Mobile first, com os prefixos `sm:`, `md:` e `lg:`; testada em 320, 375, 768, 1280 e 1440 px, sem rolagem horizontal |
 | Identidade visual única | Cores, fontes, raios e sombra definidos uma vez em `@theme` e reaproveitados em toda a tela |
 
 ## Estrutura
@@ -74,16 +75,19 @@ Os valores vêm das variáveis do protótipo no Figma (Fase 2) e estão em `src/
 - **Fontes:** Manrope nos títulos e valores (`font-display`) e Inter no texto (`font-sans`), com fontes do sistema como reserva.
 - **Superfícies:** todo cartão usa a classe `.card`: raio de 14 px (`rounded-card`), borda `line` e a sombra `shadow-card`.
 - **Controles:** raio de 8 px (`rounded-control`) em botões, itens de menu e blocos internos; etiquetas e avatares são totalmente arredondados.
-- **Componentes** (`@layer components`): `.card`, `.btn-primary`, `.btn-secondary`, `.section-link`, `.nav-link`, `.bottom-link`, `.badge`, `.table-head`, `.table-data`, `.progress-track`, `.progress-bar` e `.donut`.
+- **Componentes** (`@layer components`): `.card`, `.btn-primary`, `.btn-secondary`, `.section-link`, `.nav-link`, `.tab-link`, `.tab-action`, `.sheet-link`, `.category-icon`, `.badge`, `.table-head`, `.table-data`, `.progress-track`, `.progress-bar` e `.donut`.
 - **Valores:** entradas em verde com `+`, saídas em azul-escuro com `−`; situação sempre com texto, nunca só com cor.
 
 ## Responsividade
 
 | Largura | Layout |
 |---|---|
-| Celular (até 639 px) | Topo compacto, cartões em uma coluna, menu inferior fixo; a tabela mostra descrição e valor, com categoria e data embaixo do nome |
-| Tablet (640 a 1023 px) | Resumo do mês em 3 colunas; a tabela ganha as colunas Categoria (`sm:`) e Data (`md:`) |
+| Celular (até 639 px) | Pensado como app: saudação no topo, cartões compactos em uma coluna, resumo do mês em lista, e movimentações como lista com ícone da categoria (categoria e data embaixo do nome) |
+| Tablet (640 a 1023 px) | Resumo do mês em 3 blocos; a tabela ganha cabeçalho e as colunas Categoria (`sm:`) e Data (`md:`) |
 | Desktop (a partir de 1024 px) | Menu lateral fixo (`lg:`), grade de 3 e de 5 colunas, e a coluna Tipo na tabela |
+
+No celular e no tablet, o menu lateral vira uma **barra inferior só com ícones** (cada um com o nome para leitores de tela): Resumo, Movimentações, o botão central de nova movimentação, Investimentos e "Mais". O "Mais" abre Categorias, Limites, Recorrências, Objetivos e Sair com o elemento nativo `<details>`, sem JavaScript.
+Testado sem rolagem horizontal de 320 a 1440 px.
 
 ## Acessibilidade
 
