@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saldigo: resumo financeiro do mês com saldo, orçamento, gastos por categoria e últimas movimentações. Projeto Fintech, FIAP.">
+  <meta name="theme-color" content="#102A43">
+  <title>Resumo financeiro | Saldigo</title>
+  <link rel="icon" type="image/png" href="./dist/img/favicon.png">
+  <link rel="stylesheet" href="./dist/css/styles.css">
+</head>
+<body>
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-card">Pular para o conteúdo</a>
+
+  <!-- Menu lateral: só no desktop (a partir de lg) -->
+  <aside class="hidden bg-navy-900 px-4 py-6 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col">
+    <a href="#" class="flex items-center gap-3 rounded-control px-2 py-1">
+      <img src="./dist/img/saldigo-icone.png" alt="" width="40" height="40" class="size-10 rounded-control">
+      <span class="font-display text-2xl font-bold tracking-tight text-white">Saldigo</span>
+    </a>
+    <p class="mt-2 px-2 text-xs text-slate-400">Seu dinheiro, com clareza.</p>
+
+    <nav class="mt-10" aria-label="Menu principal">
+      <ul class="space-y-1">
+        <li>
+          <a href="#" class="nav-link nav-link-active" aria-current="page">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+            Resumo financeiro
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4"/><path d="m3 8 4-4 4 4"/><path d="M17 4v16"/><path d="m13 16 4 4 4-4"/></svg>
+            Movimentações
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Categorias
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Limites mensais
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            Recorrências
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+            Investimentos
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            Objetivos
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="mt-auto border-t border-navy-800 pt-4">
+      <a href="#" class="nav-link">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <div class="lg:pl-64">
+    <!-- Topo: logo no celular, trilha de navegação no desktop -->
+    <header class="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="#" class="flex items-center gap-2.5 lg:hidden">
+          <img src="./dist/img/saldigo-icone.png" alt="" width="32" height="32" class="size-8 rounded-control">
+          <span class="font-display text-xl font-bold tracking-tight text-ink">Saldigo</span>
+        </a>
+
+        <nav class="hidden lg:block" aria-label="Trilha de navegação">
+          <ol class="flex items-center gap-2 text-sm">
+            <li><a href="#" class="font-semibold text-ink hover:text-brand-600">Saldigo</a></li>
+            <li aria-hidden="true" class="text-muted">/</li>
+            <li><span aria-current="page" class="text-muted">Resumo financeiro</span></li>
+          </ol>
+        </nav>
+
+        <div class="flex items-center gap-1 sm:gap-3">
+          <a href="#" class="icon-button relative" aria-label="Notificações: 1 alerta não lido">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="absolute top-2 right-2 size-2.5 rounded-full bg-negative ring-2 ring-white" aria-hidden="true"></span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-full py-1 pr-1 pl-1 sm:pr-3" aria-label="Meu perfil: Camila Rocha">
+            <span class="flex size-9 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-700" aria-hidden="true">CR</span>
+            <span class="hidden text-sm font-semibold text-ink sm:block" aria-hidden="true">Camila Rocha</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo" class="mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
+      <!-- Título da página e ações -->
+      <section class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" aria-labelledby="titulo-pagina">
+        <div>
+          <p class="eyebrow">Outubro de 2026</p>
+          <h1 id="titulo-pagina" class="mt-1 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Resumo financeiro</h1>
+          <p class="mt-2 text-sm text-muted sm:text-base">Olá, Camila. Veja onde seu dinheiro foi e acompanhe seu orçamento.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 md:flex">
+          <a href="#" class="btn-secondary">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span><span class="sr-only">Mês: </span>Out 2026</span>
+          </a>
+          <a href="#" class="btn-primary">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nova movimentação
+          </a>
+        </div>
+      </section>
+
+      <!-- Saldo e resumo do mês -->
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        <section class="flex flex-col rounded-card bg-navy-900 p-5 text-white shadow-card sm:p-6" aria-labelledby="titulo-saldo">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="titulo-saldo" class="text-sm font-medium text-slate-300">Valor em conta</h2>
+              <p class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">R$ 2.600,00</p>
+              <p class="mt-1 text-xs text-slate-400">Atualizado em 08 out 2026</p>
+            </div>
+            <svg class="size-7 shrink-0 text-brand-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></svg>
+          </div>
+
+          <dl class="mt-5 space-y-1.5 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-slate-300">Saldo em 01 out</dt>
+              <dd class="font-semibold whitespace-nowrap">R$ 1.960,00</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-slate-300">Resultado do mês</dt>
+              <dd class="font-semibold whitespace-nowrap text-brand-200">+ R$ 640,00</dd>
+            </div>
+          </dl>
+
+          <nav class="mt-6 border-t border-navy-800 pt-4 lg:mt-auto" aria-label="Ações rápidas">
+            <ul class="grid grid-cols-4 gap-1">
+              <li>
+                <a href="#" class="quick-action">
+                  <span class="quick-action-icon">
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                  </span>
+                  Despesa
+                </a>
+              </li>
+              <li>
+                <a href="#" class="quick-action">
+                  <span class="quick-action-icon">
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                  </span>
+                  Entrada
+                </a>
+              </li>
+              <li>
+                <a href="#" class="quick-action">
+                  <span class="quick-action-icon">
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+                  </span>
+                  Investir
+                </a>
+              </li>
+              <li>
+                <a href="#" class="quick-action">
+                  <span class="quick-action-icon">
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                  </span>
+                  Objetivo
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </section>
+
+        <section class="card lg:col-span-2" aria-labelledby="titulo-mes">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="titulo-mes" class="card-title">Resumo do mês</h2>
+            <p class="text-sm text-muted">01 a 08 de outubro</p>
+          </div>
+
+          <dl class="mt-5 grid gap-5 sm:grid-cols-3">
+            <div class="rounded-control bg-page p-4">
+              <dt class="flex items-center gap-2 text-sm text-muted">
+                <span class="dot bg-positive" aria-hidden="true"></span>Entradas
+              </dt>
+              <dd class="mt-2 font-display text-xl font-bold whitespace-nowrap text-positive 2xl:text-2xl">+ R$ 4.800,00</dd>
+              <dd class="mt-1 text-xs text-muted">1 entrada: salário</dd>
+            </div>
+            <div class="rounded-control bg-page p-4">
+              <dt class="flex items-center gap-2 text-sm text-muted">
+                <span class="dot bg-negative" aria-hidden="true"></span>Saídas
+              </dt>
+              <dd class="mt-2 font-display text-xl font-bold whitespace-nowrap text-ink 2xl:text-2xl">− R$ 3.710,00</dd>
+              <dd class="mt-1 text-xs text-positive">7,1% abaixo de setembro</dd>
+            </div>
+            <div class="rounded-control bg-page p-4">
+              <dt class="flex items-center gap-2 text-sm text-muted">
+                <span class="dot bg-cat-transporte" aria-hidden="true"></span>Investido
+              </dt>
+              <dd class="mt-2 font-display text-xl font-bold whitespace-nowrap text-ink 2xl:text-2xl">R$ 450,00</dd>
+              <dd class="mt-1 text-xs text-muted">Aplicado em Tesouro Selic</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <p class="font-semibold text-ink">Disponível no orçamento: <span class="text-brand-600">R$ 540,00</span></p>
+              <p class="text-muted">R$ 3.710,00 de R$ 4.250,00</p>
+            </div>
+            <div class="progress-track mt-2 h-3" role="img" aria-label="87,3% do orçamento mensal usado">
+              <span class="progress-bar w-[87.3%] bg-brand-600"></span>
+            </div>
+            <p class="mt-2 text-xs text-muted">87,3% do orçamento usado até o dia 08.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Alerta de limite -->
+      <section class="mt-5 flex flex-col gap-4 rounded-card bg-warning-soft p-5 ring-1 ring-warning/30 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="titulo-alerta">
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 size-6 shrink-0 text-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h16.9a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div>
+            <h2 id="titulo-alerta" class="font-semibold text-ink">Lazer ultrapassou o limite em R$ 50,00</h2>
+            <p class="mt-1 text-sm text-muted">Você gastou R$ 300,00 de um limite de R$ 250,00 neste mês.</p>
+          </div>
+        </div>
+        <a href="#" class="btn-secondary shrink-0">
+          Ver limites
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </section>
+
+      <!-- Gráficos -->
+      <div class="mt-5 grid gap-5 lg:grid-cols-5">
+        <section class="card lg:col-span-3" aria-labelledby="titulo-categorias">
+          <h2 id="titulo-categorias" class="card-title">Gastos por categoria</h2>
+          <p class="card-subtitle">Distribuição das saídas no mês.</p>
+
+          <div class="mt-6 flex flex-col items-center gap-8 md:flex-row md:items-start">
+            <div class="donut" role="img" aria-label="Gráfico de rosca: total de R$ 3.710,00 dividido em 6 categorias, detalhadas na lista ao lado">
+              <div class="donut-hole">
+                <div>
+                  <p class="font-display text-xl font-bold text-ink">R$ 3.710</p>
+                  <p class="text-xs text-muted">total do mês</p>
+                </div>
+              </div>
+            </div>
+
+            <ul class="w-full space-y-4">
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex items-center gap-2 font-medium text-ink"><span class="dot bg-cat-moradia" aria-hidden="true"></span>Moradia</span>
+                  <span class="text-right whitespace-nowrap"><span class="font-semibold text-ink">R$ 1.700,00</span> <span class="ml-2 text-muted">45,8%</span></span>
+                </div>
+                <div class="progress-track mt-2" aria-hidden="true"><span class="progress-bar w-[45.8%] bg-cat-moradia"></span></div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex items-center gap-2 font-medium text-ink"><span class="dot bg-cat-alimentacao" aria-hidden="true"></span>Alimentação</span>
+                  <span class="text-right whitespace-nowrap"><span class="font-semibold text-ink">R$ 780,00</span> <span class="ml-2 text-muted">21,0%</span></span>
+                </div>
+                <div class="progress-track mt-2" aria-hidden="true"><span class="progress-bar w-[21%] bg-cat-alimentacao"></span></div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex items-center gap-2 font-medium text-ink"><span class="dot bg-cat-transporte" aria-hidden="true"></span>Transporte</span>
+                  <span class="text-right whitespace-nowrap"><span class="font-semibold text-ink">R$ 420,00</span> <span class="ml-2 text-muted">11,3%</span></span>
+                </div>
+                <div class="progress-track mt-2" aria-hidden="true"><span class="progress-bar w-[11.3%] bg-cat-transporte"></span></div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex items-center gap-2 font-medium text-ink"><span class="dot bg-cat-compras" aria-hidden="true"></span>Compras</span>
+                  <span class="text-right whitespace-nowrap"><span class="font-semibold text-ink">R$ 350,00</span> <span class="ml-2 text-muted">9,4%</span></span>
+                </div>
+                <div class="progress-track mt-2" aria-hidden="true"><span class="progress-bar w-[9.4%] bg-cat-compras"></span></div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex flex-wrap items-center gap-2 font-medium text-ink"><span class="dot bg-cat-lazer" aria-hidden="true"></span>Lazer <span class="badge badge-negative">Acima do limite</span></span>
+                  <span class="text-right whitespace-nowrap"><span class="font-semibold text-ink">R$ 300,00</span> <span class="ml-2 text-muted">8,1%</span></span>
+                </div>
+                <div class="progress-track mt-2" aria-hidden="true"><span class="progress-bar w-[8.1%] bg-cat-lazer"></span></div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex items-center gap-2 font-medium text-ink"><span class="dot bg-cat-assinaturas" aria-hidden="true"></span>Assinaturas</span>
+                  <span class="text-right whitespace-nowrap"><span class="font-semibold text-ink">R$ 160,00</span> <span class="ml-2 text-muted">4,3%</span></span>
+                </div>
+                <div class="progress-track mt-2" aria-hidden="true"><span class="progress-bar w-[4.3%] bg-cat-assinaturas"></span></div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card lg:col-span-2" aria-labelledby="titulo-dias">
+          <h2 id="titulo-dias" class="card-title">Gastos por dia</h2>
+          <p class="card-subtitle">01 a 08 de outubro.</p>
+
+          <ul class="mt-6 flex h-52 items-end gap-2 border-b border-line sm:gap-3" aria-label="Saídas por dia">
+            <li class="flex h-full flex-1 flex-col items-center justify-end">
+              <span class="mb-1 text-[10px] font-semibold text-muted sm:text-xs" aria-hidden="true">1.700</span>
+              <span class="w-full rounded-t-md bg-brand-200 h-[86%]" aria-hidden="true"></span>
+              <span class="sr-only">01 out: R$ 1.700,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-100 h-[21%]" aria-hidden="true"></span>
+              <span class="sr-only">02 out: R$ 420,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-100 h-[8%]" aria-hidden="true"></span>
+              <span class="sr-only">03 out: R$ 160,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-100 h-[18%]" aria-hidden="true"></span>
+              <span class="sr-only">04 out: R$ 350,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-100 h-[15%]" aria-hidden="true"></span>
+              <span class="sr-only">05 out: R$ 300,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-100 h-[14%]" aria-hidden="true"></span>
+              <span class="sr-only">06 out: R$ 280,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-100 h-[10%]" aria-hidden="true"></span>
+              <span class="sr-only">07 out: R$ 200,00</span>
+            </li>
+            <li class="flex h-full flex-1 flex-col justify-end">
+              <span class="w-full rounded-t-md bg-brand-600 h-[15%]" aria-hidden="true"></span>
+              <span class="sr-only">08 out: R$ 300,00</span>
+            </li>
+          </ul>
+          <ol class="mt-2 flex gap-2 text-center text-xs text-muted sm:gap-3" aria-hidden="true">
+            <li class="flex-1">01</li><li class="flex-1">02</li><li class="flex-1">03</li><li class="flex-1">04</li>
+            <li class="flex-1">05</li><li class="flex-1">06</li><li class="flex-1">07</li><li class="flex-1">08</li>
+          </ol>
+
+          <dl class="mt-5 space-y-2 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <dt class="flex items-center gap-2 text-muted"><span class="dot bg-brand-200" aria-hidden="true"></span>Maior gasto: aluguel, dia 01</dt>
+              <dd class="font-semibold text-ink">R$ 1.700,00</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="flex items-center gap-2 text-muted"><span class="dot bg-brand-600" aria-hidden="true"></span>Último dia registrado</dt>
+              <dd class="font-semibold text-ink">R$ 300,00</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <!-- Últimas movimentações -->
+      <section class="card mt-5" aria-labelledby="titulo-movimentacoes">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="titulo-movimentacoes" class="card-title">Últimas movimentações</h2>
+            <p class="card-subtitle">9 registradas em outubro: 8 saídas e 1 entrada.</p>
+          </div>
+          <a href="#" class="section-link">
+            Ver todas
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <div class="mt-4">
+          <table class="w-full table-fixed border-collapse">
+            <caption class="sr-only">Últimas seis movimentações de outubro de 2026, com descrição, categoria, data, tipo e valor</caption>
+            <thead class="border-b border-line">
+              <tr>
+                <th scope="col" class="table-head">Descrição</th>
+                <th scope="col" class="table-head hidden sm:table-cell">Categoria</th>
+                <th scope="col" class="table-head hidden md:table-cell">Data</th>
+                <th scope="col" class="table-head hidden lg:table-cell">Tipo</th>
+                <th scope="col" class="table-head w-32 text-right sm:w-36">Valor</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <th scope="row" class="table-data text-left font-medium text-ink">
+                  Mercado do bairro
+                  <span class="mt-0.5 block text-xs font-normal text-muted sm:hidden">Alimentação · 08 out</span>
+                  <span class="mt-0.5 hidden text-xs font-normal text-muted sm:block md:hidden">08 out</span>
+                </th>
+                <td class="table-data hidden sm:table-cell"><span class="flex items-center gap-2 text-muted"><span class="dot bg-cat-alimentacao" aria-hidden="true"></span>Alimentação</span></td>
+                <td class="table-data hidden text-muted md:table-cell">08 out 2026</td>
+                <td class="table-data hidden lg:table-cell"><span class="badge badge-neutral">Saída</span></td>
+                <td class="table-data amount-negative text-right">− R$ 300,00</td>
+              </tr>
+              <tr>
+                <th scope="row" class="table-data text-left font-medium text-ink">
+                  Feira livre
+                  <span class="mt-0.5 block text-xs font-normal text-muted sm:hidden">Alimentação · 07 out</span>
+                  <span class="mt-0.5 hidden text-xs font-normal text-muted sm:block md:hidden">07 out</span>
+                </th>
+                <td class="table-data hidden sm:table-cell"><span class="flex items-center gap-2 text-muted"><span class="dot bg-cat-alimentacao" aria-hidden="true"></span>Alimentação</span></td>
+                <td class="table-data hidden text-muted md:table-cell">07 out 2026</td>
+                <td class="table-data hidden lg:table-cell"><span class="badge badge-neutral">Saída</span></td>
+                <td class="table-data amount-negative text-right">− R$ 200,00</td>
+              </tr>
+              <tr>
+                <th scope="row" class="table-data text-left font-medium text-ink">
+                  Supermercado
+                  <span class="mt-0.5 block text-xs font-normal text-muted sm:hidden">Alimentação · 06 out</span>
+                  <span class="mt-0.5 hidden text-xs font-normal text-muted sm:block md:hidden">06 out</span>
+                </th>
+                <td class="table-data hidden sm:table-cell"><span class="flex items-center gap-2 text-muted"><span class="dot bg-cat-alimentacao" aria-hidden="true"></span>Alimentação</span></td>
+                <td class="table-data hidden text-muted md:table-cell">06 out 2026</td>
+                <td class="table-data hidden lg:table-cell"><span class="badge badge-neutral">Saída</span></td>
+                <td class="table-data amount-negative text-right">− R$ 280,00</td>
+              </tr>
+              <tr>
+                <th scope="row" class="table-data text-left font-medium text-ink">
+                  Salário
+                  <span class="mt-0.5 block text-xs font-normal text-muted sm:hidden">Entrada · 05 out</span>
+                  <span class="mt-0.5 hidden text-xs font-normal text-muted sm:block md:hidden">05 out</span>
+                </th>
+                <td class="table-data hidden text-muted sm:table-cell">Sem categoria</td>
+                <td class="table-data hidden text-muted md:table-cell">05 out 2026</td>
+                <td class="table-data hidden lg:table-cell"><span class="badge badge-positive">Entrada</span></td>
+                <td class="table-data amount-positive text-right">+ R$ 4.800,00</td>
+              </tr>
+              <tr>
+                <th scope="row" class="table-data text-left font-medium text-ink">
+                  Cinema e jantar
+                  <span class="mt-0.5 block text-xs font-normal text-muted sm:hidden">Lazer · 05 out</span>
+                  <span class="mt-0.5 hidden text-xs font-normal text-muted sm:block md:hidden">05 out</span>
+                </th>
+                <td class="table-data hidden sm:table-cell"><span class="flex items-center gap-2 text-muted"><span class="dot bg-cat-lazer" aria-hidden="true"></span>Lazer</span></td>
+                <td class="table-data hidden text-muted md:table-cell">05 out 2026</td>
+                <td class="table-data hidden lg:table-cell"><span class="badge badge-neutral">Saída</span></td>
+                <td class="table-data amount-negative text-right">− R$ 300,00</td>
+              </tr>
+              <tr>
+                <th scope="row" class="table-data text-left font-medium text-ink">
+                  Loja de roupas
+                  <span class="mt-0.5 block text-xs font-normal text-muted sm:hidden">Compras · 04 out</span>
+                  <span class="mt-0.5 hidden text-xs font-normal text-muted sm:block md:hidden">04 out</span>
+                </th>
+                <td class="table-data hidden sm:table-cell"><span class="flex items-center gap-2 text-muted"><span class="dot bg-cat-compras" aria-hidden="true"></span>Compras</span></td>
+                <td class="table-data hidden text-muted md:table-cell">04 out 2026</td>
+                <td class="table-data hidden lg:table-cell"><span class="badge badge-neutral">Saída</span></td>
+                <td class="table-data amount-negative text-right">− R$ 350,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p><span class="font-semibold text-ink">Saldigo</span>: seu dinheiro, com clareza.</p>
+        <p>Dados fictícios, criados para o Projeto Fintech (FIAP, Fase 4).</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Menu inferior fixo: só no celular e tablet (abaixo de lg) -->
+  <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white lg:hidden" aria-label="Menu principal">
+    <ul class="mx-auto flex max-w-xl items-stretch px-2">
+      <li class="flex flex-1">
+        <a href="#" class="bottom-link bottom-link-active" aria-current="page">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+          Resumo
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="bottom-link">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4"/><path d="m3 8 4-4 4 4"/><path d="M17 4v16"/><path d="m13 16 4 4 4-4"/></svg>
+          Movimentos
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="bottom-link" aria-label="Nova movimentação">
+          <span class="-mt-5 flex size-12 items-center justify-center rounded-full bg-brand-600 text-white shadow-card ring-4 ring-white">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          Nova
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="bottom-link">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Limites
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="bottom-link">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+          Investir
+        </a>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>
