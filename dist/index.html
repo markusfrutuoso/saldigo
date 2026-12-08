@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -9,10 +9,10 @@
     />
     <meta name="theme-color" content="#102A43" />
     <title>Resumo financeiro | Saldigo</title>
-    <link rel="icon" type="image/png" href="./dist/img/favicon.png" />
-    <link rel="stylesheet" href="./dist/css/styles.css" />
+    <link rel="icon" type="image/png" href="./img/favicon.png" />
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
-  <body>
+  <body class="bg-page font-sans text-ink antialiased">
     <a
       href="#conteudo"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-card"
@@ -24,7 +24,7 @@
       class="hidden bg-navy-900 px-4 py-6 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col"
     >
       <a href="#" class="flex items-center gap-3 rounded-control px-2 py-1">
-        <img src="./dist/img/saldigo-icone.png" alt="" width="40" height="40" class="size-10 rounded-control" />
+        <img src="./img/saldigo-icone.png" alt="" width="40" height="40" class="size-10 rounded-control" />
         <span class="font-display text-2xl font-bold tracking-tight text-white">Saldigo</span>
       </a>
       <p class="mt-2 px-2 text-xs text-slate-400">Seu dinheiro, com clareza.</p>
@@ -98,14 +98,14 @@
 
           <nav class="hidden lg:block" aria-label="Trilha de navegação">
             <ol class="flex items-center gap-2 text-sm">
-              <li><a href="#" class="font-semibold text-ink hover:text-brand-600">Saldigo</a></li>
+              <li><a href="#" class="font-semibold text-ink hover:text-brand-700">Saldigo</a></li>
               <li aria-hidden="true" class="text-muted">/</li>
               <li><span aria-current="page" class="text-muted">Resumo financeiro</span></li>
             </ol>
           </nav>
 
           <div class="flex items-center gap-1 sm:gap-3">
-            <a href="#" class="icon-button relative" aria-label="Notificações: 1 alerta não lido">
+            <a href="#" class="relative inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-page hover:text-ink" aria-label="Notificações: 1 alerta não lido">
               <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
               <span class="absolute top-2 right-2 size-2.5 rounded-full bg-negative ring-2 ring-white" aria-hidden="true"></span>
             </a>
@@ -121,7 +121,7 @@
         <!-- título da página -->
         <section class="flex items-end justify-between gap-4" aria-labelledby="titulo-pagina">
           <div class="min-w-0">
-            <p class="eyebrow hidden lg:block">Outubro de 2026</p>
+            <p class="hidden text-xs font-semibold tracking-wider text-brand-700 uppercase lg:block">Outubro de 2026</p>
             <h1 id="titulo-pagina" class="font-display text-[1.375rem] leading-tight font-bold tracking-tight text-ink sm:text-3xl lg:mt-1 lg:text-4xl">
               Resumo financeiro
             </h1>
@@ -331,7 +331,7 @@
             <h2 id="titulo-dias" class="card-title">Gastos por dia</h2>
             <p class="card-subtitle">01 a 08 de outubro.</p>
 
-            <ul class="mt-5 flex h-40 items-end gap-2 border-b border-line sm:mt-6 sm:h-52 sm:gap-3" aria-label="Saídas por dia">
+            <ul class="mt-5 flex h-40 items-end gap-2 border-b border-line sm:mt-6 sm:h-52 sm:gap-3">
               <li class="flex h-full flex-1 flex-col items-center justify-end">
                 <span class="mb-1 text-[10px] font-semibold text-muted sm:text-xs" aria-hidden="true">1.700</span>
                 <span class="h-[86%] w-full rounded-t-md bg-brand-200" aria-hidden="true"></span>
@@ -408,10 +408,10 @@
               <caption class="sr-only">
                 Últimas seis movimentações de outubro de 2026, com descrição, categoria, data, tipo e valor
               </caption>
-              <thead class="hidden border-b border-line sm:table-header-group">
+              <thead class="border-b border-line max-sm:sr-only">
                 <tr>
                   <th scope="col" class="table-head">Descrição</th>
-                  <th scope="col" class="table-head">Categoria</th>
+                  <th scope="col" class="table-head hidden sm:table-cell">Categoria</th>
                   <th scope="col" class="table-head hidden md:table-cell">Data</th>
                   <th scope="col" class="table-head hidden lg:table-cell">Tipo</th>
                   <th scope="col" class="table-head w-36 text-right">Valor</th>
@@ -535,7 +535,7 @@
     <!-- barra inferior -->
     <nav
       class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
-      aria-label="Menu principal"
+      aria-label="Menu inferior"
     >
       <ul class="mx-auto grid h-16 max-w-md grid-cols-5 items-center px-3">
         <li>
@@ -551,7 +551,7 @@
           </a>
         </li>
         <li>
-          <a href="#" class="tab-action">
+          <a href="#" class="mx-auto -mt-7 flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-card ring-4 ring-page transition-colors hover:bg-brand-700">
             <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             <span class="sr-only">Nova movimentação</span>
           </a>
