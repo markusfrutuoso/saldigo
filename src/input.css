@@ -141,7 +141,7 @@
 
   /* ícone da categoria */
   .category-icon {
-    @apply flex size-9 shrink-0 items-center justify-center rounded-full sm:size-10;
+    @apply flex size-8 shrink-0 items-center justify-center rounded-full sm:size-10;
   }
 
   /* selos de situação */
@@ -167,7 +167,7 @@
   }
 
   .table-data {
-    @apply px-3 py-3.5 align-middle text-sm first:pl-0 last:pr-0;
+    @apply px-2 py-3.5 align-middle text-sm first:pl-0 last:pr-0 sm:px-3;
   }
 
   .amount-positive {
@@ -193,7 +193,6 @@
 
   /* gráfico de rosca */
   .donut {
-    @apply relative grid size-40 shrink-0 place-items-center rounded-full sm:size-48;
     background: conic-gradient(
       var(--color-cat-moradia) 0 45.8%,
       var(--color-cat-alimentacao) 45.8% 66.8%,
@@ -202,9 +201,5 @@
       var(--color-cat-lazer) 87.5% 95.6%,
       var(--color-cat-assinaturas) 95.6% 100%
     );
-  }
-
-  .donut-hole {
-    @apply grid size-26 place-items-center rounded-full bg-white text-center sm:size-32;
   }
 }
