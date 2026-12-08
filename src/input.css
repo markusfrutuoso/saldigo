@@ -78,7 +78,8 @@
 
   /* foco visível igual em todos os elementos interativos */
   a:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  summary:focus-visible {
     @apply outline-3 outline-offset-2 outline-brand-400;
   }
 }
@@ -86,11 +87,11 @@
 @layer components {
   /* cartão padrão */
   .card {
-    @apply rounded-card bg-white p-5 shadow-card ring-1 ring-line sm:p-6;
+    @apply rounded-card bg-white p-4 shadow-card ring-1 ring-line sm:p-6;
   }
 
   .card-title {
-    @apply font-display text-lg font-semibold text-ink sm:text-xl;
+    @apply font-display text-base font-bold text-ink sm:text-xl sm:font-semibold;
   }
 
   .card-subtitle {
@@ -140,12 +141,27 @@
     @apply bg-navy-800 text-white;
   }
 
-  .bottom-link {
-    @apply flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium text-muted transition-colors hover:text-brand-600;
+  /* barra inferior do celular: só ícones, com o nome para leitores de tela */
+  .tab-link {
+    @apply mx-auto flex size-12 cursor-pointer items-center justify-center rounded-2xl text-muted transition-colors hover:bg-page hover:text-ink;
   }
 
-  .bottom-link-active {
-    @apply text-brand-600;
+  .tab-link-active {
+    @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700;
+  }
+
+  .tab-action {
+    @apply mx-auto -mt-7 flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-card ring-4 ring-page transition-colors hover:bg-brand-700;
+  }
+
+  /* menu "mais" da barra inferior (details/summary, sem javascript) */
+  .sheet-link {
+    @apply flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-page;
+  }
+
+  /* ícone da categoria nas movimentações */
+  .category-icon {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-full sm:size-10;
   }
 
   /* selos de situação */
@@ -197,7 +213,7 @@
 
   /* gráfico de rosca */
   .donut {
-    @apply relative grid size-44 shrink-0 place-items-center rounded-full sm:size-48;
+    @apply relative grid size-40 shrink-0 place-items-center rounded-full sm:size-48;
     background: conic-gradient(
       var(--color-cat-moradia) 0 45.8%,
       var(--color-cat-alimentacao) 45.8% 66.8%,
@@ -209,6 +225,6 @@
   }
 
   .donut-hole {
-    @apply grid size-28 place-items-center rounded-full bg-white text-center sm:size-32;
+    @apply grid size-26 place-items-center rounded-full bg-white text-center sm:size-32;
   }
 }
