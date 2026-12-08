@@ -40,7 +40,7 @@
   --color-navy-800: #21435f;
   --color-navy-700: #2f5677;
   --color-ink: #17324d;
-  --color-muted: #62748a;
+  --color-muted: #5e6f84;
   --color-page: #f4f7fa;
   --color-line: #e1e8ef;
 
@@ -72,10 +72,6 @@
     scroll-behavior: smooth;
   }
 
-  body {
-    @apply bg-page font-sans text-ink antialiased;
-  }
-
   /* foco visível igual em todos os elementos interativos */
   a:focus-visible,
   button:focus-visible,
@@ -98,14 +94,6 @@
     @apply mt-1 text-sm text-muted;
   }
 
-  .metric {
-    @apply font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl;
-  }
-
-  .eyebrow {
-    @apply text-xs font-semibold tracking-wider text-brand-600 uppercase;
-  }
-
   /* botões e links */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-control bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700;
@@ -116,11 +104,7 @@
   }
 
   .section-link {
-    @apply inline-flex items-center gap-1 text-sm font-semibold text-brand-600 underline-offset-4 hover:underline;
-  }
-
-  .icon-button {
-    @apply inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-page hover:text-ink;
+    @apply inline-flex items-center gap-1 text-sm font-semibold text-brand-700 underline-offset-4 hover:underline;
   }
 
   /* ação rápida do cartão de saldo */
@@ -148,10 +132,6 @@
 
   .tab-link-active {
     @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700;
-  }
-
-  .tab-action {
-    @apply mx-auto -mt-7 flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-card ring-4 ring-page transition-colors hover:bg-brand-700;
   }
 
   /* menu mais */
